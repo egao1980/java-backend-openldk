@@ -36,3 +36,14 @@
                          "Point JAVA_HOME at JDK 25, or let OpenLDK fetch Temurin."))
              (when (ldk-error-cause c)
                (format stream "~%  ~A" (ldk-error-cause c))))))
+
+(define-condition deprecated-component (style-warning)
+  ((component :initarg :component :reader deprecated-component-component)
+   (replacement :initarg :replacement :reader deprecated-component-replacement))
+  (:report (lambda (c stream)
+             (let ((comp (deprecated-component-component c)))
+               (format stream "~(~A~) in system ~A is deprecated: use ~A."
+                       (type-of comp)
+                       (asdf:component-name (asdf:component-system comp))
+                       (deprecated-component-replacement c)))))
+  (:documentation "A deprecated ASDF component type. Muffle with MUFFLE-WARNING."))

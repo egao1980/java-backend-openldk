@@ -1,9 +1,10 @@
 (defsystem "java-backend-openldk"
-  :version "0.1.1"
-  :description "Load Java libraries on SBCL through OpenLDK. Downloads use cl-stack-http; checksums use crypto-protocol."
+  :version "0.2.0"
+  :description "Load Java libraries on SBCL through OpenLDK. Classpath sets come from asdf-java (:maven-dependencies). Single-jar downloads use cl-stack-http; checksums use crypto-protocol."
   :author "Nikolai Matiushev"
   :license "MIT"
-  :depends-on ("cl-stack-http"
+  :depends-on ("asdf-java"
+               "cl-stack-http"
                "crypto-protocol"
                ;; OpenLDK src/jrt.lisp reads sb-posix:mmap. Windows SBCL
                ;; does not export that. The GHCR system stays the runtime
@@ -16,6 +17,7 @@
   :components ((:file "package")
                (:file "conditions")
                (:file "maven")
+               (:file "classpath")
                (:file "runtime" :if-feature (:and :sbcl (:not (:or :windows :win32))))
                (:file "asdf" :if-feature (:and :sbcl (:not (:or :windows :win32)))))
   :in-order-to ((test-op (test-op "java-backend-openldk/tests")))
@@ -29,7 +31,8 @@
   :pathname "tests"
   :serial t
   :components ((:file "package")
-               (:file "maven-test"))
+               (:file "maven-test")
+               (:file "classpath-test"))
   :perform (test-op (o c)
              (unless (symbol-call :rove :run c)
                (error "tests failed for ~A" (component-name c)))))

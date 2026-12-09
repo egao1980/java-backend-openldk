@@ -26,7 +26,16 @@ RETRY runs the start again. JDK 25 comes from JAVA_HOME, or from OpenLDK's Temur
       (error 'java-library-error :path jar :message "jar not found"))
     (ensure-runtime)
     (openldk.interop:add-to-classpath (namestring (truename file)))
+    (pushnew (jar-key file) *classpath-jars* :test #'string=)
     file))
+
+(defun add-system-classpath (system &optional name)
+  "Put the jars of SYSTEM's asdf-java :MAVEN-DEPENDENCIES set (component NAME,
+default the first) on the OpenLDK classpath. Skips jars already added.
+→ the jars added."
+  (let ((jars (system-jars-to-add system name)))
+    (dolist (jar jars jars)
+      (add-jar jar))))
 
 (defun add-maven-jar (coordinates &key sha256 (repository *maven-repository*))
   "Download COORDINATES if needed and put the jar on the OpenLDK classpath."

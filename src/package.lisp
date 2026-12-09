@@ -7,6 +7,7 @@
   (:export #:ensure-runtime
            #:add-jar
            #:add-maven-jar
+           #:add-system-classpath
            #:ensure-maven-jar
            #:load-class
            #:jcall
@@ -19,6 +20,15 @@
            #:maven-jar-url
            #:file-sha256
            #:*maven-repository*
+           ;; asdf-java classpath sets
+           #:*classpath-jars*
+           #:jar-key
+           #:jars-to-add
+           #:system-jars-to-add
+           #:ldk-classpath
+           #:ldk-classpath-from
+           #:ldk-classpath-source
+           ;; conditions
            #:ldk-error
            #:ldk-error-message
            #:ldk-error-cause
@@ -29,4 +39,7 @@
            #:checksum-mismatch-expected
            #:checksum-mismatch-actual
            #:jdk-not-found
-           #:jdk-not-found-home))
+           #:jdk-not-found-home
+           #:deprecated-component
+           #:deprecated-component-component
+           #:deprecated-component-replacement))
