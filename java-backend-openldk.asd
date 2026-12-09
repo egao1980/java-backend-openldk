@@ -1,7 +1,7 @@
 (defsystem "java-backend-openldk"
   :version "0.1.1"
   :description "Load Java libraries on SBCL through OpenLDK. Downloads use cl-stack-http; checksums use crypto-protocol."
-  :author "egao1980"
+  :author "Nikolai Matiushev"
   :license "MIT"
   :depends-on ("cl-stack-http"
                "crypto-protocol"
