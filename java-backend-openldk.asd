@@ -27,7 +27,8 @@
   (:cl-repo (:ci (:with ("crypto-backend-ironclad" "iterate")))))
 
 (defsystem "java-backend-openldk/tests"
-  :depends-on ("java-backend-openldk" "crypto-backend-ironclad" "rove")
+  :depends-on ("java-backend-openldk" "crypto-backend-ironclad"
+               (:version "rove" "0.15.1") (:version "rove-fixtures" "0.1.2"))
   :pathname "tests"
   :serial t
   :components ((:file "package")
